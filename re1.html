@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta charset="UTF-8">
+  <title>Inter-Compra</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      background-color: #f2f2f2;
+      padding: 20px;
+    }
+
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background-color: white;
+      padding: 10px 20px;
+      border-bottom: 2px solid #ccc;
+    }
+
+    header img {
+      height: 80px;
+    }
+
+    .title {
+      text-align: center;
+      flex: 1;
+    }
+
+    .title h1 {
+      color: #4CAF50;
+      margin: 0;
+    }
+
+    .title p {
+      margin: 0;
+      font-weight: bold;
+    }
+
+    .buttons {
+      display: flex;
+      gap: 10px;
+    }
+
+    .buttons button {
+      padding: 10px;
+      border: none;
+      cursor: pointer;
+      font-weight: bold;
+    }
+
+    .publicar {
+      background-color: #ffff99;
+    }
+
+    .ayuda {
+      background-color: #ff9999;
+    }
+
+    .cerrar {
+      background-color: #44545c;
+      color: white;
+    }
+
+    .filtros {
+      display: flex;
+      gap: 10px;
+      margin: 20px 0;
+      flex-wrap: wrap;
+    }
+
+    select, input[type="text"] {
+      padding: 10px;
+      font-size: 16px;
+      border: none;
+      background-color: #ccc;
+    }
+
+    .productos {
+      display: flex;
+      gap: 30px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .producto {
+      background-color: #ccc;
+      text-align: center;
+      padding: 10px;
+      width: 150px;
+      border-radius: 5px;
+    }
+
+    .producto img {
+      width: 100%;
+      height: 100px;
+      object-fit: cover;
+      border-radius: 5px;
+    }
+
+    .btn {
+      margin-top: 10px;
+      padding: 5px 10px;
+      background-color: #4CAF50;
+      border: none;
+      color: white;
+      cursor: pointer;
+      border-radius: 5px;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <img src="imagen.jpeg" alt="Logo">
+    <div class="title">
+      <h1>INTER-COMPRA</h1>
+      <p>¡HOLI!<br><span id="nombreUsuario">(Nombre del usuario)</span></p>
+    </div>
+    <div class="buttons">
+      <form action="Subetuproducto.html"><button class="publicar">Publicar<br>producto</button></form>
+      <form action="ayuda.html"><button class="ayuda">Ayuda</button></form>
+      <form action="iniciasecion.html"><button class="cerrar">Cerrar<br>sesión</button></form>
+    </div>
+  </header>
+
+  <section class="filtros">
+    <input type="text" placeholder="Buscar Productos">
+    <select id="filtroCategoria">
+      <option>Categoria</option>
+      <option>Muebles</option>
+      <option>Ropa</option>
+      <option>Electrodomésticos</option>
+    </select>
+
+    <select id="filtroEstado">
+      <option value="todos">Disponibilidad</option>
+      <option value="disponible">Disponible</option>
+      <option value="reservado">Reservado</option>
+    </select>
+
+    <select id="filtroMunicipio">
+      <option>Todos los municipios</option>
+      <option>Tlaxcala</option>
+      <option>San Pablo del Monte</option>
+      <option>Apizaco</option>
+      <option>Chiautempan</option>
+      <option>Calpulalpan</option>
+      <option>Zacatelco</option>
+      <option>Tlaxco</option>
+      <option>Yauhquemehcan</option>
+      <option>Ixtacuixtla de Mariano Matamoros</option>
+      <option>Contla de Juan Cuamatzi</option>
+      <option>Tetla de la Solidaridad</option>
+      <option>Papalotla de Xicohténcatl</option>
+      <option>Panotla</option>
+      <option>Natívitas</option>
+      <option>Xaloztoc</option>
+      <option>Teolocholco</option>
+      <option>Santa Cruz Tlaxcala</option>
+      <option>Totolac</option>
+      <option>Tepetitla de Lardizábal</option>
+      <option>La Magdalena Tlaltelulco</option>
+      <option>Nanacamilpa de Mariano Arista</option>
+      <option>Atltzayanca</option>
+      <option>Tzompantepec</option>
+      <option>El Carmen Tequexquitla</option>
+      <option>Cuapiaxtla</option>
+      <option>Apetatitlán de Antonio Carvajal</option>
+      <option>Terrenate</option>
+      <option>Hueyotlipan</option>
+      <option>Xicohtzinco</option>
+      <option>Tetlatlahuca</option>
+      <option>Tepeyanco</option>
+      <option>Tenancingo</option>
+      <option>Mazatecochco de José María Morelos</option>
+      <option>San Francisco Tetlanohcan</option>
+      <option>Amaxac de Guerrero</option>
+      <option>Xaltocan</option>
+      <option>Santa Catarina Ayometla</option>
+      <option>Sanctórum de Lázaro Cárdenas</option>
+      <option>Españita</option>
+      <option>Ziltlaltépec de Trinidad Sánchez Santos</option>
+      <option>Santa Ana Nopalucan</option>
+      <option>Santa Cruz Quilehtla</option>
+      <option>San Juan Huactzinco</option>
+      <option>Ixtenco</option>
+      <option>Atlangatepec</option>
+      <option>San José Teacalco</option>
+      <option>Acuamanala de Miguel Hidalgo</option>
+      <option>Tocatlán</option>
+      <option>Benito Juárez</option>
+      <option>Cuaxomulco</option>
+      <option>San Damián Texoloc</option>
+      <option>San Lorenzo Axocomanitla</option>
+      <option>Santa Isabel Xiloxoxtla</option>
+      <option>Emiliano Zapata</option>
+      <option>Muñoz de Domingo Arenas</option>
+      <option>Santa Apolonia Teacalco</option>
+      <option>San Jerónimo Zacualpan</option>
+      <option>Lázaro Cárdenas</option>
+      <option>San Lucas Tecopilco</option>
+    </select>
+  </section>
+
+  <section class="productos" id="contenedorProductos">
+    <!-- Aquí se cargarán los productos dinámicamente -->
+  </section>
+
+  <script>
+  const contenedor = document.getElementById("contenedorProductos");
+  const productos = JSON.parse(localStorage.getItem("productos")) || [];
+
+  const nombreGuardado = localStorage.getItem("usuario");
+  if (nombreGuardado) {
+    document.getElementById("nombreUsuario").innerText = nombreGuardado;
+  }
+
+  const inputBuscar = document.querySelector('input[type="text"]');
+  const selectCategoria = document.getElementById("filtroCategoria");
+  const selectEstado = document.getElementById("filtroEstado");
+  const selectMunicipio = document.getElementById("filtroMunicipio");
+
+  function mostrarProductos(lista) {
+    contenedor.innerHTML = "";
+
+    if (lista.length === 0) {
+      contenedor.innerHTML = "<p>No se encontraron productos.</p>";
+      return;
+    }
+
+    lista.forEach((producto, index) => {
+      const div = document.createElement("div");
+      div.classList.add("producto");
+
+      div.innerHTML = `
+        <p>${producto.nombre}</p>
+        <img src="${producto.imagen}" alt="${producto.nombre}">
+        <button class="btn" onclick="verProducto(${index})">Datos</button>
+      `;
+
+      contenedor.appendChild(div);
+    });
+  }
+
+  function aplicarFiltros() {
+    const textoBusqueda = inputBuscar.value.toLowerCase();
+    const categoriaSeleccionada = selectCategoria.value.toLowerCase();
+    const disponibilidadSeleccionada = selectEstado.value.toLowerCase(); // 👈 nombre más claro
+    const municipioSeleccionado = selectMunicipio.value.toLowerCase();
+
+    const filtrados = productos.filter(p => {
+      const nombre = p.nombre?.toLowerCase() || "";
+      const categoria = p.categoria?.toLowerCase() || "";
+      const disponibilidad = p.disponibilidad?.toLowerCase() || ""; // 👈 este debe existir en el objeto
+      const municipio = p.municipio?.toLowerCase() || "";
+
+      const coincideTexto = nombre.includes(textoBusqueda);
+      const coincideCategoria = categoriaSeleccionada === "categoria" || categoria === categoriaSeleccionada;
+      const coincideDisponibilidad = disponibilidadSeleccionada === "todos" || disponibilidad === disponibilidadSeleccionada;
+      const coincideMunicipio = municipioSeleccionado === "todos los municipios" || municipio === municipioSeleccionado;
+
+      return coincideTexto && coincideCategoria && coincideDisponibilidad && coincideMunicipio;
+    });
+
+    mostrarProductos(filtrados);
+  }
+
+  function verProducto(index) {
+    localStorage.setItem("productoSeleccionado", JSON.stringify(productos[index]));
+    window.location.href = "producto.html";
+  }
+
+  inputBuscar.addEventListener("input", aplicarFiltros);
+  selectCategoria.addEventListener("change", aplicarFiltros);
+  selectEstado.addEventListener("change", aplicarFiltros);
+  selectMunicipio.addEventListener("change", aplicarFiltros);
+
+  mostrarProductos(productos);
+</script>
+
+</body>
+</html>

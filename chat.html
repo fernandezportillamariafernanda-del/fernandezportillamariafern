@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta charset="UTF-8">
+  <title>Chat del Producto</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #eef2f5;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      height: 100vh;
+    }
+
+    header {
+      background-color: #44545c;
+      color: white;
+      padding: 15px;
+      text-align: center;
+      font-size: 20px;
+      position: relative;
+    }
+
+    .notificacion {
+      position: absolute;
+      top: 10px;
+      right: 20px;
+      background-color: red;
+      color: white;
+      border-radius: 50%;
+      width: 20px;
+      height: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+    }
+
+    .chat-container {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      padding: 15px;
+      overflow-y: auto;
+    }
+
+    .mensaje {
+      margin: 10px;
+      max-width: 70%;
+      padding: 10px 15px;
+      border-radius: 10px;
+      line-height: 1.4;
+      word-wrap: break-word;
+    }
+
+    .mensaje.usuario {
+      align-self: flex-end;
+      background-color: #4CAF50;
+      color: white;
+    }
+
+    .mensaje.otro {
+      align-self: flex-start;
+      background-color: #ccc;
+      color: black;
+    }
+
+    .input-container {
+      display: flex;
+      padding: 10px;
+      background-color: white;
+      border-top: 1px solid #ccc;
+    }
+
+    .input-container input {
+      flex: 1;
+      padding: 10px;
+      border-radius: 5px;
+      border: 1px solid #aaa;
+      margin-right: 10px;
+    }
+
+    .input-container button {
+      padding: 10px 15px;
+      background-color: #44545c;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    Chat sobre el producto
+    <div id="notificacion" class="notificacion" style="display:none;">1</div>
+  </header>
+
+  <div class="chat-container" id="chatContainer"></div>
+
+  <div class="input-container">
+    <input type="text" id="mensajeInput" placeholder="Escribe tu mensaje...">
+    <button onclick="enviarMensaje()">Enviar</button>
+  </div>
+<a href="re1.html">
+	<img src="flecha1.jpeg" alt="Atras" Style="Width:120px;"></a>
+  <script>
+    const usuarioActual = localStorage.getItem("usuario") || prompt("Ingresa tu nombre de usuario:");
+    localStorage.setItem("usuario", usuarioActual);
+
+    const productoID = "producto123";  // ID del producto
+    const chatContainer = document.getElementById("chatContainer");
+    const mensajeInput = document.getElementById("mensajeInput");
+    const notificacion = document.getElementById("notificacion");
+
+    let historialCompleto = JSON.parse(localStorage.getItem("chatHistorial")) || {};
+    let mensajes = historialCompleto[productoID] || [];
+
+    let ultimaCantidad = mensajes.length;
+
+    function renderizarMensajes() {
+      chatContainer.innerHTML = "";
+      mensajes.forEach(m => {
+        const div = document.createElement("div");
+        div.className = "mensaje " + (m.remitente === usuarioActual ? "usuario" : "otro");
+        div.textContent = m.remitente + ": " + m.texto;
+        chatContainer.appendChild(div);
+      });
+      chatContainer.scrollTop = chatContainer.scrollHeight;
+      notificacion.style.display = "none";  // Oculta notificación al leer
+    }
+
+    function enviarMensaje() {
+      const texto = mensajeInput.value.trim();
+      if (texto === "") return;
+      const mensaje = { remitente: usuarioActual, texto };
+      mensajes.push(mensaje);
+      historialCompleto[productoID] = mensajes;
+      localStorage.setItem("chatHistorial", JSON.stringify(historialCompleto));
+      mensajeInput.value = "";
+      renderizarMensajes();
+      ultimaCantidad = mensajes.length;
+    }
+
+    // Revisa si hay mensajes nuevos de otro usuario
+    function verificarNuevosMensajes() {
+      const nuevoHistorial = JSON.parse(localStorage.getItem("chatHistorial")) || {};
+      const nuevosMensajes = nuevoHistorial[productoID] || [];
+
+      if (nuevosMensajes.length > ultimaCantidad) {
+        const nuevos = nuevosMensajes.slice(ultimaCantidad);
+        const nuevosDeOtro = nuevos.filter(m => m.remitente !== usuarioActual);
+        if (nuevosDeOtro.length > 0) {
+          notificacion.style.display = "flex";
+          notificacion.textContent = nuevosDeOtro.length;
+        }
+        mensajes = nuevosMensajes;
+        ultimaCantidad = mensajes.length;
+        renderizarMensajes();
+      }
+    }
+
+    // Verificación cada 2 segundos
+    setInterval(verificarNuevosMensajes, 2000);
+
+    renderizarMensajes();
+  </script>
+
+</body>
+</html>
